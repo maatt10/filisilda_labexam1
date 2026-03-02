@@ -30,20 +30,20 @@ if (isset($_POST['save'])) {
 <body>
     <div class = "container">
         <h1>Create Student Record</h1>
-        <form action="index.php" method="POST">
+        <form action="create_student.php" method="POST">
             <label for="name">Name:</label><br>
-            <input type="text" id="name" name="name" required><br><br>
+            <input type="text" id="name" name="student_name" required><br><br>
 
             <label for="email">Email:</label><br>
-            <input type="email" id="email" name="email" required><br><br>
+            <input type="email" id="email" name="student_email" required><br><br>
 
             <label for="student_id">Student ID:</label><br>
             <input type="text" id="student_id" name="student_id" required><br><br>
 
             <label for="course">Course:</label><br>
-            <input type="text" id="course" name="course" required><br><br>
+            <input type="text" id="course" name="student_course" required><br><br>
 
-            <input type="submit" value="Save Student">
+            <input type="submit" name="save" value="Save Student">
         </form>
 </body>
 </html>

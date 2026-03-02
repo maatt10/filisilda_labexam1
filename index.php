@@ -1,12 +1,13 @@
 <?php
 include "db.php";
+session_start();
 
-$check = mysqli_query($conn, "SHOW COLUMNS FROM students");
-$columns = [];
-while($col = mysqli_fetch_assoc($check)) {
-    $columns[] = $col['Field'];
+if (!isset($_SESSION['admin_username'])) {
+    header("Location: login.php");
+    exit;
 }
-$result = mysqli_query($conn, "SELECT * FROM students ORDER BY id DESC");
+
+$result = mysqli_query($conn, "SELECT * FROM students ORDER BY student_name DESC");
 ?>
 
 <!DOCTYPE html>
@@ -16,30 +17,31 @@ $result = mysqli_query($conn, "SELECT * FROM students ORDER BY id DESC");
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<?php include "nav.php"; ?>
+    <div class="wrapper">
+        <div class="header-with-button">
+            <h2>Student Records</h2>
 
-<div class="wrapper">
-    <div class="header-with-button">
-        <h2>Student Records</h2>
-        <a href="student_add.php" class="btn-add">+ Add Student</a>
-    </div>
+            <!-- Add Student button -->
+            <a href="create_student.php" class="btn-add">+ Add Student</a>
 
-    <div class="student-grid">
-        <?php while($row = mysqli_fetch_assoc($result)) { ?>
-        <div class="student-card">
-            <h3><?php echo $row['full_name'] ?? $row['student_name'] ?? $row['name']; ?></h3>
-            <p class="email"><?php echo $row['email']; ?></p>
-            <p class="id-number"><?php echo $row['id_number'] ?? $row['student_id']; ?></p>
-            <p class="course"><?php echo $row['course'] ?? $row['program']; ?></p>
-            
-            <div class="card-actions">
-                <a href="student_edit.php?id=<?php echo $row['id']; ?>" class="edit">Edit</a>
-                <a href="student_delete.php?id=<?php echo $row['id']; ?>" class="delete" onclick="return confirm('Delete this student?')">Delete</a>
-            </div>
+            <a href="login.php" class="btn-logout">Logout</a>
         </div>
-        <?php } ?>
-    </div>
-</div>
 
+        <div class="student-grid">
+            <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+                <div class="student-card">
+                    <h3><?php echo htmlspecialchars($row['student_name']); ?></h3>
+                    <p class="email"><?php echo htmlspecialchars($row['student_email']); ?></p>
+                    <p class="id-number"><?php echo htmlspecialchars($row['student_id']); ?></p>
+                    <p class="course"><?php echo htmlspecialchars($row['student_course']); ?></p>
+
+                    <div class="card-actions">
+                        <a href="edit_student.php?id_number=<?php echo $row['id_number']; ?>" class="edit">Edit</a>
+                        <a href="delete_student.php?id_number=<?php echo $row['id_number']; ?>" class="delete" onclick="return confirm('Delete this student?')">Delete</a>
+                    </div>
+                </div>
+            <?php } ?>
+        </div>
+    </div>
 </body>
 </html>
